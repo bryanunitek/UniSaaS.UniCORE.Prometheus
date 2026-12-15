@@ -26,8 +26,9 @@ Please see [the v2.55 RELEASE.md](https://github.com/prometheus/prometheus/blob/
 | v3.14          | 2026-07-29                                 | Ayoub Mrini (Github: @machine424)                                       |
 | v3.15          | 2026-09-09                                 | Jan Fajerski (GitHub: @jan--f)                                          |
 | v3.16          | 2026-10-21                                 | Owen Williams (GitHub: @ywwg)                                           |
-| v3.17          | 2026-12-02                                 | György Krajcsovits (Github: @krajorama)                                 |
-| v3.18          | 2026-01-13                                 | **volunteer welcome**                                                   |
+| v3.17          | 2026-12-02                                 | Bartek Plotka (GitHub: @bwplotka)                                       |
+| v3.18          | 2027-01-13                                 | György Krajcsovits (Github: @krajorama)                                 |
+| v3.19          | 2027-02-24                                 | **volunteer welcome**                                                   |
 
 If you are interested in volunteering please create a pull request against the [prometheus/prometheus](https://github.com/prometheus/prometheus) repository and propose yourself for the release series of your choice.
 
@@ -135,13 +136,26 @@ Review the output carefully before adding it manually to `CHANGELOG.md`:
 - Ensure entries are in the correct order: `[SECURITY]`, `[CHANGE]`, `[FEATURE]`, `[ENHANCEMENT]`, `[PERF]`, `[BUGFIX]`.
 - Remove entries already present in a previous release's Changelog. Duplicates can appear for fixes merged to the previous release branch.
 - `CHANGELOG.md` should only document changes relevant to users of Prometheus, including external API changes, performance improvements, and new features. Do not document changes of internal interfaces, code refactorings and clean-ups, changes to the build process, etc. People interested in these are asked to refer to the git history.
-- Set the date for the changelog entry header, even for an RC.
+- The date of the changelog entry header is set to today by `make bump-versions` below, even for an RC. If the release date is a different day, edit the heading by hand afterwards.
 
 Then bump the UI module version, as well as the version in `CHANGELOG.md`:
 
 ```bash
 make bump-versions
 ```
+
+This rewrites the newest release heading to the version in `VERSION` with today's
+date, then bumps and stages the UI module versions. It fails if the generated
+release notes have not been added to `CHANGELOG.md` yet, rather than relabelling
+the heading of a previous release.
+
+If you only need the UI versions bumped, for example after the release is
+tagged, run `make ui-bump-version` directly.
+
+The "Check release notes" workflow runs the same script with `--check` on pull
+requests to the release branches, which fails unless the newest
+`CHANGELOG.md` heading names the version in `VERSION` and has a date. Running
+`make bump-versions` above is what makes that check pass.
 
 All of the above goes to make a PR, which you should create targeting the `release-x.y` branch, then wait for CI to complete and get an approval.
 Once the PR is ready, merge it into the release branch and pull it down to your work area. Then you are ready for the next step:
